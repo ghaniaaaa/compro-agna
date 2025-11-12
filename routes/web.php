@@ -1,12 +1,25 @@
 <?php
 
+use App\Http\Controllers\ADMIN\DashboardController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BelajarController;
+use App\Http\Controllers\LoginController;
 
 //route get: ingin melihat, membaca
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/', [LoginController::class, 'index']);
+Route::get('login', [LoginController::class, 'index'])->name('login');
+Route::post('action-login', [LoginController::class, 'actionLogin'])->name('action-login');
+Route::get('sign-out', [\App\Http\Controllers\LoginController::class, 'logout'])->name('sign-out');
+
+//awalan di depan buat pake routenya
+Route::prefix('admin')->group(function(){
+    Route::resource('dashboard', \App\Http\Controllers\ADMIN\DashboardController::class);
+});
+//get, post, put, delete
 
 Route::get('belajar', [BelajarController::class, 'index']);
 Route::get('aritmatika', [BelajarController::class, 'create']);

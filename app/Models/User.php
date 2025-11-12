@@ -17,6 +17,8 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    //cuma bisa diakses di classnya dia, gabisa diluar classnya
+    //fillable > insert nama kolom yg mau diisi apa sesuai yg ada di database
     protected $fillable = [
         'name',
         'email',
@@ -28,6 +30,7 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    //yang dirahasiakan pas query select
     protected $hidden = [
         'password',
         'remember_token',
@@ -38,6 +41,7 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+    //casts: merubah tipe data value
     protected function casts(): array
     {
         return [
