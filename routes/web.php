@@ -15,9 +15,12 @@ Route::get('login', [LoginController::class, 'index'])->name('login');
 Route::post('action-login', [LoginController::class, 'actionLogin'])->name('action-login');
 Route::get('sign-out', [\App\Http\Controllers\LoginController::class, 'logout'])->name('sign-out');
 
+//resource route dari laravel tanpa nulis get, post, dll
 //awalan di depan buat pake routenya
 Route::prefix('admin')->group(function(){
     Route::resource('dashboard', \App\Http\Controllers\ADMIN\DashboardController::class);
+    Route::resource('user', \App\Http\Controllers\ADMIN\UserController::class);
+    Route::resource('blog', \App\Http\Controllers\ADMIN\BlogController::class);
 });
 //get, post, put, delete
 
