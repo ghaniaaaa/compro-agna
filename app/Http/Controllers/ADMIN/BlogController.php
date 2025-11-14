@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Blog;
 use App\Models\Categories;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -39,13 +40,21 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
-        Blog::create([
+        $data=[
             'category_id' => $request -> category_id,
             'title' => $request -> title,
             'slug' => Str::slug($request->title),
             'content' => $request->content,
-        ]);
+            'status' => $request->status,
+            'writer' => auth()->user()->name
+        ];
 
+        //has file
+        if($request->hasFile('photo')){
+            $photo = $request->file('photo')->store('blog','public');
+            $data['photo'] = $photo;
+        }
+        Blog::create($data);
         Alert::success('Success','Success Create New Blog!');
         return redirect()->to('admin/blog');
     }
@@ -74,29 +83,33 @@ class BlogController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        // ✅ Validate input
-        $validated = $request->validate([
-            'category_id' => 'required|integer|exists:categories,id',
-            'title'       => 'required|string|max:255',
-            'content'     => 'required|string',
-        ]);
 
         // ✅ Find the existing record
-        $blog = Blog::findOrFail($id);
+        $update = Blog::find($id);
+        $data=[
+            'category_id' => $request -> category_id,
+            'title' => $request -> title,
+            'slug' => Str::slug($request->title),
+            'content' => $request->content,
+            'status' => $request->status,
+            'writer' => auth()->user()->name
+        ];
 
-        // ✅ Update fields
-        $blog->category_id = $validated['category_id'];
-        $blog->title = $validated['title'];
-        $blog->content = $validated['content'];
-        $blog->slug = Str::slug($validated['title']);
+        //has file
+        if($request->hasFile('photo')){
+            if($update->photo){
+                File::delete(public_path('storage/'. $update->photo));
+            }
+            $photo = $request->file('photo')->store('blog','public');
+            $data['photo'] = $photo;
+        }
 
         // ✅ Save changes
-        $blog->save();
+        $update->update($data);
 
         // ✅ Redirect back to index with a success message
-        return redirect()
-            ->route('blog.index')
-            ->with('success', 'Blog post updated successfully!');
+        alert()->success('Success', 'Blog post updated successfully');
+        return redirect()->to('admin/blog');
     }
 
     /**
@@ -104,7 +117,10 @@ class BlogController extends Controller
      */
     public function destroy(string $id)
     {
-        Blog::find($id)->delete();
+        $delete = Blog::find($id);
+        $delete->delete();
+        File::delete(public_path('storage/'. $delete->photo));
+        alert()->success('Success', 'Delete Success!');
         return redirect()->to('admin/blog');
     }
 }

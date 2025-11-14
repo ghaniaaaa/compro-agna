@@ -123,7 +123,7 @@
                                         </g>
                                     </svg>
                                 </span>
-                                <span class="app-brand-text demo text-body fw-bolder">Login Form</span>
+                                <span class="app-brand-text demo text-body fw-bolder">compro</span>
                             </a>
                         </div>
                         <!-- /Logo -->
@@ -140,7 +140,7 @@
                                     id="email"
                                     name="email"
                                     placeholder="Enter your email"
-                                    autofocus 
+                                    autofocus
                                     required
                                     value="{{old('email')}}"
                                     @error('email')
@@ -162,7 +162,7 @@
                                         class="form-control"
                                         name="password"
                                         placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
-                                        aria-describedby="password" 
+                                        aria-describedby="password"
                                         required
                                     />
                                     <span class="input-group-text cursor-pointer"><i class="bx bx-hide"></i></span>

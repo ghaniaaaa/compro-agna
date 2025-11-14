@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Blog extends Model
 {
     use HasFactory;
-    protected $fillable = ['category_id', 'title', 'slug', 'content'];
+    //kolom yang perlu diisi
+    protected $fillable = ['category_id', 'title', 'slug', 'content', 'status', 'writer', 'photo'];
 
     //membuat relasi di laravel pake orm bkn join
 
